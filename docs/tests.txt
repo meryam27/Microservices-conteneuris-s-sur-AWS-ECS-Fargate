@@ -1,0 +1,30 @@
+
+> manara@1.0.0 test
+> bash scripts/test.sh
+
+READY without Redis (TABLE set) orders
+READY without Redis (TABLE set) notifications
+mono
+PASS /api/auth/login 401
+PASS /internal/session 403
+PASS /api/orders 401
+PASS /api/auth/login 200
+PASS /api/orders 400
+PASS /api/orders 201
+PASS /api/orders/:id 200
+PASS /api/notifications/:id 200
+PASS /api/orders/:id 404
+distributed
+PASS /api/auth/login 401
+PASS /internal/session 403
+PASS /api/orders 401
+PASS /api/auth/login 200
+Auth replaced
+PASS /api/orders 400
+PASS /api/orders 201
+PASS /api/orders/:id 200
+PASS /api/notifications/:id 200
+PASS /api/orders/:id 404
+PASS /api/orders 201
+PASS /api/orders/:id 200
+All checks passed

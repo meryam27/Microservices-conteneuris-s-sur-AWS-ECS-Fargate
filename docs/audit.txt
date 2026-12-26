@@ -1,0 +1,14 @@
+PASS EC2::Subnet 6
+PASS EC2::NatGateway 2
+PASS ECS::Service 3
+PASS ECS::TaskDefinition 3
+PASS ServiceDiscovery::Service 3
+PASS ElasticLoadBalancingV2::TargetGroup 6
+PASS ElasticLoadBalancingV2::ListenerRule 3
+PASS SecretsManager::Secret 3
+PASS ElastiCache::ReplicationGroup 1
+PASS DynamoDB::Table 2
+PASS CodeDeploy::DeploymentGroup 3
+PASS CloudWatch::Alarm 6
+PASS CodePipeline::Pipeline 1
+PASS private tasks, deployment controller, DNS, rollback, cache, ECR

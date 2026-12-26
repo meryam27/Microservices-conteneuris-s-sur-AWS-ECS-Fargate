@@ -1,0 +1,36 @@
+x-app: &app
+  build: app
+  depends_on:
+    redis:
+      condition: service_healthy
+x-env: &env
+  REDIS_HOST: redis
+  INTERNAL_KEY: ${INTERNAL_KEY:?generate a random key}
+  AUTH_URL: http://auth:8080
+  NOTIFICATIONS_URL: http://notifications:8080
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 10
+  auth:
+    <<: *app
+    environment:
+      <<: *env
+      SERVICE: auth
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?set a test password}
+    ports: ["127.0.0.1:8081:8080"]
+  orders:
+    <<: *app
+    environment:
+      <<: *env
+      SERVICE: orders
+    ports: ["127.0.0.1:8082:8080"]
+  notifications:
+    <<: *app
+    environment:
+      <<: *env
+      SERVICE: notifications
+    ports: ["127.0.0.1:8083:8080"]

@@ -1,0 +1,14 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+  build:
+    commands:
+      - bash scripts/build.sh
+artifacts:
+  files:
+    - auth.json
+    - orders.json
+    - notifications.json
+    - appspec.yaml
